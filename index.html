@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern AI Translator</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="translator-container">
+      <div class="lang-selection">
+        <div class="lang-tab active">English</div>
+        <i class="fas fa-exchange-alt swap-icon"></i>
+        <div class="lang-tab">Russian</div>
+      </div>
+
+      <div class="input-grid">
+        <div class="text-box">
+          <textarea class="word" placeholder="Enter text here..."></textarea>
+          <div class="box-footer">
+            <span class="char-count">0 / 5000</span>
+          </div>
+        </div>
+
+        <div class="text-box translated-bg">
+          <textarea
+            class="translation"
+            readonly
+            placeholder="Translation results will appear here..."
+          ></textarea>
+          <div class="box-footer">
+            <div class="action-buttons">
+              <button title="Copy Text"><i class="far fa-copy"></i></button>
+              <button title="Listen"><i class="fas fa-volume-up"></i></button>
+              <button title="Share"><i class="fas fa-share-alt"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="main-translate-btn">Translate Now</button>
+    </div>
+    <script>
+      let wordinput = document.querySelector(".word");
+      let translation = document.querySelector(".translation");
+      let btn = document.querySelector(".main-translate-btn");
+
+      btn.addEventListener("click", async function add() {
+        let text = wordinput.value;
+        let URL = `https://api.mymemory.translated.net/get?q=${
+          text
+        }&langpair=en|ru`;
+        let promise = await fetch(URL);
+        let data = await promise.json();
+        console.log(data);
+        translation.value = data.responseData.translatedText;
+        
+      });
+    </script>
+  </body>
+</html>
